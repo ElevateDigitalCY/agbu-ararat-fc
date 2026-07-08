@@ -776,7 +776,7 @@
     </div>
     <div class="ld-text">
       <div class="ld-club">AGBU ARARAT FC</div>
-      <div class="ld-sub">NICOSIA · CYPRUS · EST. 1999</div>
+      <div class="ld-sub">NICOSIA · CYPRUS · EST. 1998–99</div>
       <div class="ld-bar"><div class="ld-bar-fill"></div></div>
     </div>
   </div>
@@ -1610,14 +1610,16 @@
     }
   }
 
-  // Dismiss after load
-  window.addEventListener('load', function() {
-    setTimeout(function() {
-      const loader = document.getElementById('loader');
-      if (loader) loader.classList.add('done');
+  // Dismiss after load — with hard 5s fallback so slow/blocked images never trap the loader
+  function dismissLoader() {
+    const loader = document.getElementById('loader');
+    if (loader && !loader.classList.contains('done')) {
+      loader.classList.add('done');
       setTimeout(function() { if (loader) loader.remove(); }, 650);
-    }, 2600);
-  });
+    }
+  }
+  window.addEventListener('load', function() { setTimeout(dismissLoader, 2600); });
+  setTimeout(dismissLoader, 5000); // hard cap — always dismisses within 5s
 })();
 </script>
 
@@ -1656,7 +1658,7 @@
       </div>
       <div class="nav-brand-text">
         <span class="main"><span class="lt-red">AGBU</span> <span class="lt-blue">ARARAT</span> <span class="lt-gold">FC</span></span>
-        <span class="sub">Nicosia, Cyprus · Est. 1999</span>
+        <span class="sub">Nicosia, Cyprus · Est. 1998–99</span>
       </div>
     </a>
     <div class="nav-links">
@@ -1736,7 +1738,7 @@
           <div class="hstat-label">Goals Scored</div>
         </div>
         <div>
-          <div class="hstat-num">1999</div>
+          <div class="hstat-num" style="font-size:32px">1998–99</div>
           <div class="hstat-label">Est. Nicosia</div>
         </div>
       </div>
@@ -1789,7 +1791,7 @@
     <div class="heritage-grid">
       <div class="heritage-img">
         <div class="armenian-stripe"></div>
-        <img src="https://images.unsplash.com/photo-1517747614396-d21a78b850e8?w=900&q=82&fit=crop" alt="Community and club heritage" />
+        <img src="https://images.unsplash.com/photo-1517747614396-d21a78b850e8?w=900&q=82&fit=crop" alt="Community and club heritage" loading="lazy" />
       </div>
       <div class="heritage-text" style="position:relative;">
         <img src="assets/ara.png" alt="" aria-hidden="true" style="position:absolute;top:-24px;right:0;width:220px;height:auto;opacity:0.07;pointer-events:none;user-select:none;z-index:0;">
@@ -1799,13 +1801,13 @@
           "We play not only for victories, but to keep the flame of our Armenian heritage burning brightly in Cyprus."
         </blockquote>
         <p class="sec-desc fade-up d2">
-          Founded in 1999 under the banner of the Armenian General Benevolent Union — the world's largest Armenian diaspora organisation — AGBU Ararat FC carries the name of Mount Ararat, the eternal symbol of the Armenian nation. From day one, the club competed in the Cyprus Futsal League and quickly established themselves as the dominant force on the island.
+          Founded in 1998–99 under the banner of the Armenian General Benevolent Union — the world's largest Armenian diaspora organisation — AGBU Ararat FC carries the name of Mount Ararat, the eternal symbol of the Armenian nation. From day one, the club competed in the Cyprus Futsal League and quickly established themselves as the dominant force on the island.
         </p>
         <p class="sec-desc fade-up d2" style="margin-top:0.75rem">
           Seven league championships. Six cup titles. Three doubles. Seven UEFA Futsal Cup campaigns and 27 official European games — including a historic appearance in the Elite Round of the UEFA Futsal Cup among the best 16 clubs in Europe. The record of the greatest futsal club in the history of Cyprus, built by an Armenian-Cypriot community that plays with pride, passion, and the spirit of Ararat in their hearts.
         </p>
         <div class="heritage-facts fade-up d3">
-          <div class="hfact"><div class="hfact-num">1999</div><div class="hfact-lbl">Club Founded, Nicosia</div></div>
+          <div class="hfact"><div class="hfact-num" style="font-size:1.6rem">1998–99</div><div class="hfact-lbl">Club Founded, Nicosia</div></div>
           <div class="hfact"><div class="hfact-num">7×</div><div class="hfact-lbl">Cyprus Champions</div></div>
           <div class="hfact"><div class="hfact-num">7×</div><div class="hfact-lbl">UEFA Campaigns</div></div>
           <div class="hfact"><div class="hfact-num">6×</div><div class="hfact-lbl">Cup Titles</div></div>
@@ -1828,7 +1830,7 @@
     <div class="news-grid">
       <div class="news-card feat fade-up">
         <div class="news-img-wrap">
-          <img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=900&q=82&fit=crop" alt="Futsal match" />
+          <img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=900&q=82&fit=crop" alt="Futsal match" loading="lazy" />
           <span class="news-tag">Match Report</span>
         </div>
         <div class="news-body">
@@ -1840,7 +1842,7 @@
       </div>
       <div class="news-card fade-up d1">
         <div class="news-img-wrap">
-          <img src="https://images.unsplash.com/photo-1518604666860-9ed391f76460?w=600&q=82&fit=crop" alt="Community" />
+          <img src="https://images.unsplash.com/photo-1518604666860-9ed391f76460?w=600&q=82&fit=crop" alt="Community" loading="lazy" />
           <span class="news-tag">Community</span>
         </div>
         <div class="news-body">
@@ -1852,7 +1854,7 @@
       </div>
       <div class="news-card fade-up d2">
         <div class="news-img-wrap">
-          <img src="https://images.unsplash.com/photo-1551854838-212c9a5df3bf?w=600&q=82&fit=crop" alt="Training" />
+          <img src="https://images.unsplash.com/photo-1551854838-212c9a5df3bf?w=600&q=82&fit=crop" alt="Training" loading="lazy" />
           <span class="news-tag">Training</span>
         </div>
         <div class="news-body">
@@ -2000,8 +2002,8 @@
       <div class="staff-group fade-up d3">
         <div class="staff-group-label">Founders & Former Presidents</div>
         <div class="staff-card staff-founder">
-          <div class="staff-role">Club Founder · 1999</div>
-          <div class="staff-name">Karaqin Costanian</div>
+          <div class="staff-role">Club Founder · Head Coach & Player · 1998–99</div>
+          <div class="staff-name">Karekin Costanian</div>
         </div>
         <div class="staff-card">
           <div class="staff-role">Former President</div>
@@ -2186,7 +2188,7 @@
       <div>
         <div class="foot-brand-name">AGBU ARARAT FC</div>
         <div class="foot-brand-sub">Armenian-Cypriot Futsal Club</div>
-        <p class="foot-brand-desc">Representing the Armenian community of Cyprus on and off the futsal court since 1999. Nicosia's proudest Armenian sporting club.</p>
+        <p class="foot-brand-desc">Representing the Armenian community of Cyprus on and off the futsal court since 1998–99. Nicosia's proudest Armenian sporting club.</p>
         <div class="foot-armenian-flag">
           <span style="background:#D90012"></span>
           <span style="background:#0033A0"></span>
@@ -2277,7 +2279,7 @@
 
   <div class="hist-hero">
     <img src="assets/ara.png" aria-hidden="true" style="position:absolute;left:50%;top:0;transform:translateX(-50%);margin-top:-10px;width:min(52vw,420px);height:auto;opacity:0.13;pointer-events:none;z-index:0;filter:drop-shadow(0 0 30px rgba(200,16,46,0.2));">
-    <div class="hist-eyebrow" style="position:relative;z-index:1;">Est. 1999 · Nicosia, Cyprus</div>
+    <div class="hist-eyebrow" style="position:relative;z-index:1;">Est. 1998–99 · Nicosia, Cyprus</div>
     <h1 class="hist-title" style="position:relative;z-index:1;">Our History</h1>
     <p class="hist-subtitle">The Most Successful Futsal Club in Cyprus</p>
     <div class="hist-stats">
@@ -2295,17 +2297,19 @@
       <h2 class="hist-narr-title">From a University Gym to the Elite of Europe</h2>
       <div class="hist-narr-divider"></div>
       <div class="hist-narr-body">
-        <p>In the autumn of 1998, a group of Armenian-Cypriots in Nicosia gathered under the banner of the Armenian General Benevolent Union with a simple but powerful idea: to build a futsal club that would carry the pride of their community onto the court. They named it after <strong>Mount Ararat</strong> — the eternal, snow-capped symbol of the Armenian nation — and from the very first whistle, AGBU Ararat FC announced themselves as a club unlike any other.</p>
+        <p>In 1998–99, AGBU Ararat FC was brought into existence in Nicosia — built not by a committee, but by one man's complete dedication. <strong>Karekin Costanian</strong> was the person fully responsible for organising the team from the ground up, serving as both its <strong>head coach and player</strong>, while <strong>James Kasparian</strong>, the Chairman of AGBU Nicosia, provided the institutional backing of the Union. They named the club after <strong>Mount Ararat</strong> — the eternal, snow-capped symbol of the Armenian nation — and from the very first whistle, AGBU Ararat FC announced themselves as a club unlike any other. As Karekin himself would later reflect: <em>"The club was not created only in theory or by a committee. It was built through the work and dedication of specific individuals."</em></p>
+
+        <p>The following year, Karekin and James decided that Ararat Futsal should have its own chairman, separate from the AGBU chapter. Together, they invited <strong>Vahagn Atamian</strong> to take on the role. From 2000 onwards, Atamian served as Chairman of Ararat Futsal, while <strong>Barrett Costanian</strong> became General Manager, responsible for the team's day-to-day operations. When Vahagn later stepped down and lost his re-election, <strong>James Kasparian</strong> returned to take his place as Chairman of the club.</p>
 
         <p>The club entered Cyprus's first organised futsal competition in 1998–99, a nine-team university-based league that was the island's earliest attempt at structured futsal. In their debut season, Ararat finished <strong>runners-up in both the league and the cup</strong>. That same year, the club travelled to <strong>Sydney, Australia</strong>, and won the Pan-Armenian Futsal Games — defeating Armenian diaspora clubs from across the globe. For a team not yet twelve months old, the statement was extraordinary.</p>
 
-        <p>When the Cyprus Football Association formally launched the official Futsal League in 1999–2000, Ararat were among the first to join. They finished third and <strong>won the Cup</strong>. The following season, 2000–2001, they claimed the <strong>Championship title</strong> — and then achieved something no Cypriot club had ever done. They represented Cyprus in the <strong>UEFA Futsal Cup</strong>, travelling to Belgium where they finished second overall: behind the hosts' champions ACTION 21/Charleroi, but ahead of the Czech Republic's Havlicuk and Georgia's Team Iberia. A small Armenian diaspora club from Nicosia had just finished second in Europe. The island stood up and took notice.</p>
+        <p>When the Cyprus Football Association formally launched the official Futsal League in 1999–2000, Ararat were among the first to join. They finished third and <strong>won the Cup</strong>. The following season, 2000–2001, they claimed the <strong>Championship title</strong> — and then achieved something no Cypriot club had ever done. They represented Cyprus in the <strong>UEFA Futsal Cup</strong>, travelling to Belgium where they finished second overall: behind the hosts' champions ACTION 21/Charleroi, but ahead of the Czech Republic's Havlicuk and Georgia's Team Iberia. Charleroi went on to win the European championship that year — and this was no isolated coincidence. In their UEFA campaigns, Ararat consistently found themselves placed in the group alongside the team that would ultimately be crowned champions of Europe by the end of the competition. A small Armenian diaspora club from Nicosia, standing shoulder-to-shoulder with the finest on the continent. The island stood up and took notice.</p>
 
-        <p>What followed was the most dominant decade in the history of Cypriot futsal. Between 2001 and 2010, AGBU Ararat won <strong>seven league championships</strong> and <strong>six cup titles</strong>, completing the double three times. In 2002–03, they went the entire league campaign unbeaten — <strong>17 wins and 1 draw</strong>, scoring 123 goals — and became the first club in Cypriot futsal history to win the double. In 2003–04, they scored <strong>200 goals in a single season</strong> and won the title by more than 20 points. In Holland for the UEFA Cup, injuries reduced them to just six available players. They still delivered what spectators called a <strong>"heroic performance."</strong></p>
+        <p>What followed was the most dominant decade in the history of Cypriot futsal. Between 2001 and 2010, AGBU Ararat won <strong>seven league championships</strong> and <strong>six cup titles</strong>, completing the double three times. In 2002–03, they went the entire league campaign unbeaten — <strong>17 wins and 1 draw</strong>, scoring 123 goals — and became the first club in Cypriot futsal history to win the double. In 2003–04, they scored <strong>200 goals in a single season</strong> and won the title by more than 20 points. As the club progressed to compete at a higher level in Europe — including campaigns in <strong>Russia and Ukraine</strong> — <strong>Ara Bedrosian</strong> served as head coach, guiding the squad through its most demanding continental tests. In Holland for the UEFA Cup, injuries reduced them to just six available players. They still delivered <strong>heroic performances against some of the strongest clubs in Europe</strong> — performances that those who were present have never forgotten.</p>
 
         <p>In Hungary in October 2005, Ararat met <strong>TAL GRIK</strong> — the champions of Armenia — in the UEFA Cup. The result was a 3–3 draw. But the scoreline almost didn't matter. It was the only time in UEFA competition that two Armenian teams had ever faced each other: one from the homeland, one from the diaspora. Under the auspices of UEFA, in a gymnasium in Hungary, history was made. Those who were there have never forgotten it.</p>
 
-        <p>The 2009–10 season stands as the <strong>greatest in the club's history</strong>. Ararat won the championship, the cup (5–3 against Omonia), and completed a third double. Then they hosted the UEFA Futsal Cup Preliminary Round in Cyprus, defeating Croatia Berlin 3–1 and Anzhi Tallinn 6–2. In the Main Round in Ukraine, they beat Orlic Sarajevo 4–2, drew with Athina 90, and — against all expectation — <strong>qualified for the Elite Round of the UEFA Futsal Cup: the best 16 clubs on the continent.</strong> In Ekaterinburg, they played VIZ Sinara (the 2008 UEFA holders), ARAZ Nakhichevan (the 2009 finalists), and C/5 Montesilvano (the Italian champions who would go on to win the tournament). A Cypriot club, built from a diaspora community, stood among the finest in Europe. As one headline read at the time: <strong><em>"Cypriot masterpiece: AGBU Ararat Nicosia enter the Elite Round."</em></strong></p>
+        <p>The 2009–10 season stands as the <strong>greatest in the club's history</strong>. Ararat won the championship, the cup (5–3 against Omonia), and completed a third double. Then they hosted the UEFA Futsal Cup Preliminary Round in Cyprus, defeating Croatia Berlin 3–1 and Anzhi Tallinn 6–2. With <strong>Ara Bedrosian</strong> as head coach and <strong>Barrett Costanian</strong> serving as General Manager responsible for the team's operations, Ararat travelled to Ukraine for the Main Round, beat Orlic Sarajevo 4–2, drew with Athina 90, and — against all expectation — <strong>qualified for the Elite Round of the UEFA Futsal Cup: the best 16 clubs on the continent.</strong> In Ekaterinburg, they played VIZ Sinara (the 2008 UEFA holders), ARAZ Nakhichevan (the 2009 finalists), and C/5 Montesilvano (the Italian champions who would go on to win the tournament). A Cypriot club, built from a diaspora community, stood among the finest in Europe. As one headline read at the time: <strong><em>"Cypriot masterpiece: AGBU Ararat Nicosia enter the Elite Round."</em></strong></p>
 
         <p>A difficult period arrived in 2016 — relegation, and a brief dissolution. But the spirit of Ararat, like the mountain itself, cannot be moved. In 2018, the club was reborn. Today, AGBU Ararat FC continues to compete, to grow, and to write new chapters. The records stand: <strong>7 championships, 6 cups, 3 doubles, 7 UEFA campaigns, 27 official European games</strong>. The greatest futsal club in the history of Cyprus. And the story is far from over.</p>
       </div>
@@ -2768,17 +2772,17 @@ function _icoFlame(c){return `<svg viewBox="0 0 80 96" fill="none"><path d="M40 
 function _icoBall(c){return `<svg viewBox="0 0 80 80" fill="none"><circle cx="40" cy="40" r="30" stroke="${c}" stroke-width="2"/><path d="M40 10L40 26M40 54L40 70M10 40L26 40M54 40L70 40" stroke="${c}" stroke-width="1.5" stroke-linecap="round" opacity="0.45"/><circle cx="40" cy="40" r="10" stroke="${c}" stroke-width="1.5" fill="${c}" fill-opacity="0.12"/></svg>`;}
 
 const HIST_DATA = [
-  {year:1999,type:'founding',title:'Born in Nicosia — Champions in Sydney',desc:'AGBU Ararat FC enters Cyprus\'s first organised futsal competition — a nine-team university-based league. In their debut season they finish runners-up in both the league and the cup. That same year, they travel to Sydney, Australia, and win the Pan-Armenian Futsal Games, defeating diaspora clubs from around the world. An extraordinary arrival.',tags:[{l:'EST. 1999',c:'ht-s'},{l:'PAN-ARMENIAN CHAMPIONS',c:'ht-c'},{l:'SYDNEY, AUSTRALIA',c:'ht-s'}]},
+  {year:1998,type:'founding',title:'Born in Nicosia — Champions in Sydney',desc:'Karekin Costanian organises AGBU Ararat FC from the ground up, serving as the team\'s head coach and player, while James Kasparian chairs AGBU Nicosia. The club enters Cyprus\'s first organised futsal competition — a nine-team university-based league. In their debut season they finish runners-up in both the league and the cup. That same year, they travel to Sydney, Australia, and win the Pan-Armenian Futsal Games, defeating diaspora clubs from around the world. An extraordinary arrival.',tags:[{l:'EST. 1998–99',c:'ht-s'},{l:'PAN-ARMENIAN CHAMPIONS',c:'ht-c'},{l:'SYDNEY, AUSTRALIA',c:'ht-s'}]},
   {year:2000,type:'cup',title:'CFA Is Born — Ararat Win the Cup',desc:'The Cyprus Football Association formally launches the official Futsal League. Ararat finish 3rd in the inaugural season — but lift the Cup title, their first official trophy. The foundation of a dynasty is laid.',tags:[{l:'CUP WINNERS',c:'ht-k'},{l:'CFA LEAGUE FOUNDED',c:'ht-s'}]},
-  {year:2001,type:'champ',title:'Champions of Cyprus & First Cypriot Club in UEFA History',desc:'Ararat claim the first Championship title and make history as the first Cypriot club ever to compete in the UEFA Futsal Cup. In Belgium, they finish second overall — behind hosts\' champions ACTION 21/Charleroi, but ahead of Czech Republic\'s Havlicuk and Georgia\'s Team Iberia. A small Armenian diaspora club from Nicosia has just finished second in Europe.',tags:[{l:'CHAMPIONS',c:'ht-c'},{l:'UEFA FUTSAL CUP',c:'ht-u'},{l:'2ND IN EUROPE',c:'ht-s'}]},
+  {year:2001,type:'champ',title:'Champions of Cyprus & First Cypriot Club in UEFA History',desc:'Ararat claim the first Championship title and make history as the first Cypriot club ever to compete in the UEFA Futsal Cup. In Belgium, they finish second overall — behind hosts\' champions ACTION 21/Charleroi, but ahead of Czech Republic\'s Havlicuk and Georgia\'s Team Iberia. Charleroi went on to win the European championship that year. It defined a pattern: every year Ararat competed in Europe, they found themselves in the group with the team that would be crowned European champions.',tags:[{l:'CHAMPIONS',c:'ht-c'},{l:'UEFA FUTSAL CUP',c:'ht-u'},{l:'2ND IN EUROPE',c:'ht-s'}]},
   {year:2002,type:'champ',title:'Back-to-Back Champions',desc:'A second consecutive championship title, with a record of 26 wins, 1 draw and 2 defeats. Ararat represent Cyprus again in the UEFA Cup — this time in Finland — where they face the formidable Shakhtar Donetsk of Ukraine. The club\'s European education continues.',tags:[{l:'CHAMPIONS',c:'ht-c'},{l:'26W · 1D · 2L',c:'ht-s'},{l:'UEFA IN FINLAND',c:'ht-u'}]},
   {year:2003,type:'double',title:'The Golden Year — Unbeaten & The First Double in Cyprus Futsal History',desc:'Ararat go the entire league unbeaten: 17 wins and 1 draw from 18 games, scoring 123 goals. They win the Cup too — becoming the first club in Cypriot futsal history to complete the Double. In the UEFA Cup in Hungary, they face PLAYAS DE CASTELLON — the back-to-back champions of Spain and Europe, regarded as the finest futsal club on the continent.',tags:[{l:'UNBEATEN CHAMPIONS',c:'ht-c'},{l:'CUP WINNERS',c:'ht-k'},{l:'DOUBLE',c:'ht-d'},{l:'FIRST DOUBLE IN CYPRUS HISTORY',c:'ht-s'}]},
-  {year:2004,type:'champ',title:'Champions Again — A Heroic European Night',desc:'Fourth championship, won unbeaten with more than 20 points\' difference over the runners-up and 200 goals scored. In Holland for the UEFA Cup, injuries leave Ararat with only six players available. They still perform to a level that earns universal admiration — observers call it simply a "heroic performance."',tags:[{l:'UNBEATEN CHAMPIONS',c:'ht-c'},{l:'200 GOALS SCORED',c:'ht-s'},{l:'HEROIC IN EUROPE',c:'ht-u'}]},
+  {year:2004,type:'champ',title:'Champions Again — A Heroic European Night',desc:'Fourth championship, won unbeaten with more than 20 points\' difference over the runners-up and 200 goals scored. In Holland for the UEFA Cup under head coach Ara Bedrosian, injuries leave Ararat with only six players available. They still deliver heroic performances against some of the strongest clubs in Europe — performances those who were present have never forgotten.',tags:[{l:'UNBEATEN CHAMPIONS',c:'ht-c'},{l:'200 GOALS SCORED',c:'ht-s'},{l:'HEROIC IN EUROPE',c:'ht-u'}]},
   {year:2005,type:'double',title:'The Second Double — & A Historic Armenian Encounter Under UEFA',desc:'Fifth championship, won unbeaten three rounds before the end of the season. Cup secured 4–1 against Parnasos. Then in Hungary for the UEFA Cup, Ararat meet TAL GRIK — the champions of Armenia. It is the only time in UEFA competition that two Armenian teams, one from the homeland and one from the diaspora, have ever faced each other. A 3–3 draw. A moment no Armenian present will ever forget.',tags:[{l:'CHAMPIONS',c:'ht-c'},{l:'CUP WINNERS',c:'ht-k'},{l:'DOUBLE',c:'ht-d'},{l:'HISTORIC UEFA MOMENT',c:'ht-u'}]},
   {year:2007,type:'champ',title:'Champions of Cyprus — Return to the Summit',desc:'After a difficult 2005–06 campaign, Ararat reclaim the Championship title. In Paris for the 7th UEFA Cup, they defeat Albanian champions ALI DEMI 6–3 before losses to Plevia Montenegro and hosts ISSY Paris end the run. Six championships in nine seasons. The throne is reclaimed.',tags:[{l:'CHAMPIONS',c:'ht-c'},{l:'UEFA IN PARIS',c:'ht-u'}]},
   {year:2008,type:'cup',title:'Cup Winners — The Championship That Got Away',desc:'One of the most heartbreaking seasons in club history. Ararat lose the championship by a single point — despite scoring 25 more goals than the champions and crushing their rivals 7–2 in the final match of the season. Justice arrives in the cup: a 3–1 win over Parnasos on 30 May 2008 delivers a fourth cup title.',tags:[{l:'CUP WINNERS',c:'ht-k'},{l:'LOST TITLE BY 1 POINT',c:'ht-s'}]},
   {year:2009,type:'cup',title:'Cup Winners — Five and Counting',desc:'Ararat challenge for the title until the final round but narrowly miss out. In the cup final, they deliver a masterclass: an 8–0 demolition of GC School to claim their fifth cup title. No club in Cyprus has lifted the cup more often.',tags:[{l:'CUP WINNERS',c:'ht-k'},{l:'8–0 IN THE CUP FINAL',c:'ht-s'}]},
-  {year:2010,type:'double',title:'Grand Double — & Entry Into the Elite of Europe',desc:'The greatest season in the club\'s history. Seventh championship. Sixth cup, won 5–3 against Omonia. Third double. Then Europe: Ararat host the UEFA Preliminary Round in Cyprus, defeating Croatia Berlin 3–1 and Anzhi Tallinn 6–2. In the Main Round in Ukraine they beat Orlic Sarajevo 4–2 and qualify for the Elite Round — the 16 best clubs in Europe. In Ekaterinburg they play VIZ Sinara (2008 UEFA holders), ARAZ Nakhichevan (2009 finalists) and C/5 Montesilvano (Italian champions). A Cypriot club stands among the finest in the continent.',tags:[{l:'CHAMPIONS',c:'ht-c'},{l:'CUP WINNERS',c:'ht-k'},{l:'DOUBLE',c:'ht-d'},{l:'UEFA ELITE ROUND',c:'ht-u'}]},
+  {year:2010,type:'double',title:'Grand Double — & Entry Into the Elite of Europe',desc:'The greatest season in the club\'s history. Seventh championship. Sixth cup, won 5–3 against Omonia. Third double. Then Europe: under head coach Ara Bedrosian and General Manager Barrett Costanian, Ararat host the UEFA Preliminary Round in Cyprus, defeating Croatia Berlin 3–1 and Anzhi Tallinn 6–2. In the Main Round in Ukraine they beat Orlic Sarajevo 4–2 and qualify for the Elite Round — the 16 best clubs in Europe. In Ekaterinburg, Russia, they play VIZ Sinara (2008 UEFA holders), ARAZ Nakhichevan (2009 finalists) and C/5 Montesilvano (Italian champions). A Cypriot club stands among the finest on the continent.',tags:[{l:'CHAMPIONS',c:'ht-c'},{l:'CUP WINNERS',c:'ht-k'},{l:'DOUBLE',c:'ht-d'},{l:'UEFA ELITE ROUND',c:'ht-u'}]},
   {year:2016,type:'dark',title:'A Dark Chapter',desc:'For the first time in club history, AGBU Ararat are relegated to Division B. The club is subsequently dissolved and briefly absorbed into Omonia Nicosia. A painful chapter — but not the end of the story.',tags:[{l:'RELEGATION',c:'ht-dark'}]},
   {year:2018,type:'rebirth',title:'The Rebirth',desc:'AGBU Ararat FC rises from the ashes. The club is reactivated, independent and proud once more. The Armenian spirit of Ararat — immovable, enduring — returns to competitive futsal in Cyprus.',tags:[{l:'REVIVAL',c:'ht-r'}]},
   {year:2026,type:'present',title:'The Next Chapter',desc:'AGBU Ararat FC competes today in the Cyprus Futsal League, building a new legacy worthy of their extraordinary past. Seven championships. Six cups. Three doubles. Seven UEFA campaigns. Twenty-seven official European games. The greatest futsal club in the history of Cyprus — and the story is far from over.',tags:[{l:'CURRENT SEASON',c:'ht-s'}]},
