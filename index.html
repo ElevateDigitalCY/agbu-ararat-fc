@@ -557,6 +557,7 @@
     .gal-grid {
       display: grid; grid-template-columns: repeat(4,1fr); grid-template-rows: 200px 200px; gap: 0.75rem;
     }
+    .gal-empty { grid-column: 1/-1; height: 200px; display: flex; align-items: center; justify-content: center; border: 1px dashed rgba(255,255,255,0.12); border-radius: 6px; font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.25); }
     .gal-item { border-radius: 6px; overflow: hidden; position: relative; cursor: pointer; }
     .gal-item:first-child { grid-column: span 2; grid-row: span 2; }
     .gal-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; display: block; }
@@ -2101,14 +2102,20 @@
     <div style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-bottom:0">
       <h2 class="sec-title fade-up d1" style="margin-bottom:0">Gallery</h2>
       <div class="fix-tabs fade-up" style="margin-bottom:0">
-        <div class="fix-tab active" onclick="showGalTab('matches',this)">Matches</div>
+        <div class="fix-tab active" onclick="showGalTab('stadium',this)">Our Stadium</div>
+        <div class="fix-tab" onclick="showGalTab('matches',this)">Match Days</div>
         <div class="fix-tab" onclick="showGalTab('training',this)">Training</div>
       </div>
     </div>
     <div style="height:2px;background:var(--border-soft);margin-bottom:2rem"></div>
 
-    <!-- Matches photos -->
-    <div id="gtab-matches" class="gal-grid fade-up">
+    <!-- Stadium photos -->
+    <div id="gtab-stadium" class="gal-grid fade-up">
+      <div class="gal-empty">Stadium photos coming soon</div>
+    </div>
+
+    <!-- Match Days photos -->
+    <div id="gtab-matches" class="gal-grid fade-up" style="display:none">
       <div class="gal-item">
         <img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=900&q=82&fit=crop" alt="Match action" loading="lazy"/>
       </div>
@@ -2425,6 +2432,7 @@ function showFixTab(tab, el) {
 
 // ─── GALLERY TABS ─────────────────────────────────────────────
 function showGalTab(tab, el) {
+  document.getElementById('gtab-stadium').style.display  = tab === 'stadium'  ? '' : 'none';
   document.getElementById('gtab-matches').style.display  = tab === 'matches'  ? '' : 'none';
   document.getElementById('gtab-training').style.display = tab === 'training' ? '' : 'none';
   document.querySelectorAll('#gallery .fix-tab').forEach(t => t.classList.remove('active'));
